@@ -1,0 +1,263 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1aMJQB29tiXmj_ZT0JmfAunsP-bAjgU5cmKZejV7U5AA",
+          "mode": "list",
+          "cachedResultName": "ข้อมูลการเบิกอุปกรณ์",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aMJQB29tiXmj_ZT0JmfAunsP-bAjgU5cmKZejV7U5AA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 887603847,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aMJQB29tiXmj_ZT0JmfAunsP-bAjgU5cmKZejV7U5AA/edit#gid=887603847"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "21902041-477b-43cc-830b-9cd2a07ee5d3",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "UNG4chftyqFAeSqk",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\n\nreturn [{\n  json: {\n    name: row['ชื่อ-นามสกุล'] ,\n    department: row['แผนก'],\n    item: row['รายการอุปกรณ์'],\n    quantity: row['จำนวนที่เบิก'],\n    date: row['Timestamp']\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4bc0c917-d19d-4081-8af6-20a0f5edc7ff",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "natthawut8942@gmail.com",
+        "subject": " แจ้งเตือน: การเบิกอุปกรณ์ใหม่",
+        "emailType": "text",
+        "message": "=  มีการเบิกอุปกรณ์ใหม่\n\n     ชื่อ-นามสกุล:{{ $('Google Sheets Trigger').item.json[' ชื่อ – นามสกุล'] }}\n     แผนก: {{ $('Google Sheets Trigger').item.json[' แผนก'] }}\n     รายการอุปกรณ์: {{ $('Google Sheets Trigger').item.json['รายชื่ออุปกรณ'] }}\n     จำนวน:{{ $('Google Sheets Trigger').item.json['รายชื่ออุปกรณ'] }}\n     วันที่: {{ $('Google Sheets Trigger').item.json.Timestamp }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "25cf7097-d59d-4ae2-87e8-3d4d404f6a55",
+      "name": "Send a message",
+      "webhookId": "54141fe2-afbc-4ca4-90df-217514df844e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "KUx9UgP6qvw6WoA2",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "equipment",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -480,
+        192
+      ],
+      "id": "9a6b6ab7-90b4-4f17-b5bc-06fd332c8c40",
+      "name": "Webhook",
+      "webhookId": "92b7ba01-5a5f-4029-8a4e-4cebc99915ee"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1aMJQB29tiXmj_ZT0JmfAunsP-bAjgU5cmKZejV7U5AA",
+          "mode": "list",
+          "cachedResultName": "ข้อมูลการเบิกอุปกรณ์",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aMJQB29tiXmj_ZT0JmfAunsP-bAjgU5cmKZejV7U5AA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 887603847,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aMJQB29tiXmj_ZT0JmfAunsP-bAjgU5cmKZejV7U5AA/edit#gid=887603847"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -272,
+        192
+      ],
+      "id": "b55e18da-2660-43b0-aebf-8105678bf6f4",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cxjWisc4v9upwzAl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "46efba37-2078-46ec-a171-2341f8b536d1",
+              "name": "name",
+              "value": "={{ $json[' ชื่อ – นามสกุล'] }}",
+              "type": "string"
+            },
+            {
+              "id": "12e6538c-3577-46c4-a0f1-6c2827d010e4",
+              "name": "dept",
+              "value": "={{ $json[' แผนก'] }}",
+              "type": "string"
+            },
+            {
+              "id": "e5108348-af1f-4747-a498-c7689ddeda82",
+              "name": "listequip",
+              "value": "={{ $json['รายชื่ออุปกรณ'] }}",
+              "type": "string"
+            },
+            {
+              "id": "adbbacc2-fa43-44af-927b-57ee4be2e8c4",
+              "name": "qty",
+              "value": "={{ $json['จำนวนที่เบิก'] }}",
+              "type": "number"
+            },
+            {
+              "id": "4236af6c-e845-421c-babd-98854d487f09",
+              "name": "tdate",
+              "value": "={{ $json.Timestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -48,
+        192
+      ],
+      "id": "c3df4c79-e2e8-4b85-9cde-64b2d2ad3198",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        160,
+        192
+      ],
+      "id": "3c361600-7216-4f68-83ea-26fd5ecd67e2",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4fd39012-134e-486e-b848-29622aff454f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "10d9c29af75036fb033cdad741539d864bd761c741ea6fce0775d2de34cf7d32"
+  },
+  "id": "vJpSFDClUHCrwbIT",
+  "tags": []
+}
